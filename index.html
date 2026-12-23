@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streets Of Rogle</title>
+  <meta
+    name="description"
+    content="A daily Streets of Rogue guessing game. Test your knowledge of characters and NPCs every day."
+  />
+
+  <meta property="og:title" content="Streets of Rogle" />
+  <meta
+    property="og:description"
+    content="A daily Streets of Rogue guessing game."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://streetsofrogle.com" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- hideout background -->
+  <div class="hideout-bg" aria-hidden="true">
+      <img id="hideout-bg-img" src="assets/hideout-bg.png" alt="" />
+    <div class="hideout-bg-overlay"></div>
+  </div>
+
+  <div class="select-screen" id="select-screen">
+
+    <!-- Top Title -->
+    <header class="page-header dim-target">
+      <div class="header-bar">
+        <button
+          type="button"
+          class="icon-btn icon-btn--help"
+          id="btn-help"
+          aria-label="How to play"
+          title="How to play"
+        >?</button>
+        <h1 class="page-title">Streets Of Rogle</h1>
+        <button
+          type="button"
+          class="icon-btn icon-btn--guesses"
+          id="btn-guesses-toggle"
+          aria-label="Last guesses"
+          title="Last guesses"
+        >
+          <span class="icon-btn__badge" id="guesses-toggle-badge">0/6</span>
+        </button>
+      </div>
+      <p class="page-subtitle" id="status-banner">
+        Select a character to start guessing today's target.
+      </p>
+    </header>
+
+    <!-- The 3 BOXES -->
+<main class="sor-layout">
+      <div class="left-col">
+        
+
+        <!-- PINK BOX -->
+        <aside class="sor-panel sor-panel--pink info-panel" id="info-panel" aria-label="Character stats and intel">
+          <button
+            type="button"
+            class="panel-close-btn"
+            id="btn-info-close"
+            aria-label="Close stats overlay"
+            title="Close"
+          >✕</button>
+
+        <section class="info-section">
+        <h2 class="section-title">- STATS -</h2>
+          <div class="stats-row-wrap">
+            <dl class="stats-list" id="left-stats-list">
+              <div class="stat-row">
+                <dt>Endurance:</dt>
+                <dd id="st-endurance" class="stat-val stat-val--locked">?</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Speed:</dt>
+                <dd id="st-speed" class="stat-val stat-val--locked">?</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Melee:</dt>
+                <dd id="st-melee" class="stat-val stat-val--locked">?</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Firearms:</dt>
+                <dd id="st-firearms" class="stat-val stat-val--locked">?</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Playable:</dt>
+                <dd id="st-playable" class="stat-val stat-val--locked">?</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Super Special Ability:</dt>
+                <dd id="st-super" class="stat-val stat-val--locked">?</dd>
+              </div>
+            </dl>
+            <div class="sor-panel sor-panel--blue info-portrait-box" id="info-portrait" aria-hidden="true"></div>
+          </div>
+        </section>
+
+          <section class="info-section">
+            <h2 class="section-title">- TRAITS -</h2>
+            <div id="left-traits" class="traits-block">
+              <p class="locked-text">?</p>
+            </div>
+          </section>
+
+          <section class="info-section">
+            <h2 class="section-title">- BIO -</h2>
+            <p id="left-bio" class="bio-text locked-text">?</p>
+          </section>
+
+          <section class="info-section floor-reached-section">
+            <h2 class="section-title">- FLOOR THEY MADE IT TO -</h2>
+            <div class="floor-odometer" id="floor-odometer">
+              <span class="floor-odometer__num locked-text" id="floor-odometer-num">?</span>
+              <span class="floor-odometer__zone" id="floor-odometer-zone"></span>
+            </div>
+            <p class="floor-best" id="floor-best">Farthest Reached: -</p>
+          </section>
+        </aside>
+
+        <!-- ORANGE BOX -->
+        <section class="sor-panel sor-panel--orange meta-panel dim-target" aria-label="Streak and daily date">
+          <h2 class="section-title section-title--orange">- RUN INFO -</h2>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-item__label">Streak</span>
+              <span class="meta-item__val accent-green" id="meta-streak">0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__label">Longest Streak</span>
+              <span class="meta-item__val accent-yellow" id="meta-max-streak">0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__label">Date</span>
+              <span class="meta-item__val" id="meta-date">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__label">Next Attempt</span>
+              <span class="meta-item__val accent-cyan" id="meta-countdown">--:--:--</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+
+      <!--Top above Characters-->
+      <section class="center-col dim-target" aria-label="Character selection">
+        <div class="portrait-row">
+
+        <!-- Larger centered portrait & name-->
+        <div class="portrait-wrap">
+          <div class="sor-panel sor-panel--blue portrait-box" id="preview-portrait">
+
+            <!-- character PNG-->
+          </div>
+          <div class="portrait-name" id="preview-name">Select One</div>
+        </div>
+
+        <!-- Blue Box next to Portrait Box-->
+        <div class="sor-panel sor-panel--cyan mayor-box" aria-label="Known clues for next mayor">
+              <h2 class="section-title section-title--cyan">-NEXT MAYOR-</h2>
+              <dl class="mayor-list">
+                <div class="mayor-row"><dt>Endurance:</dt><dd id="mayor-endurance">?</dd></div>
+                <div class="mayor-row"><dt>Speed:</dt><dd id="mayor-speed">?</dd></div>
+                <div class="mayor-row"><dt>Melee:</dt><dd id="mayor-melee">?</dd></div>
+                <div class="mayor-row"><dt>Firearms:</dt><dd id="mayor-firearms">?</dd></div>
+                <div class="mayor-row"><dt>Playable:</dt><dd id="mayor-playable">?</dd></div>
+                <div class="mayor-row"><dt>Super:</dt><dd id="mayor-super">?</dd></div>
+              </dl>
+            </div>
+          </div>
+
+        <!-- Character Grid -->
+        <div class="sor-panel sor-panel--red roster-panel">
+          <div class="roster-grid" id="roster-grid" role="listbox" aria-label="Character roster"></div>
+        </div>
+
+        <!-- Action Buttons on bottom -->
+        <div class="action-buttons">
+          <div class="action-buttons__main">
+            <button type="button" class="action-btn action-btn--guess" id="btn-guess-selected" disabled>
+              Guess Selected
+            </button>
+            <button type="button" class="action-btn action-btn--random" id="btn-guess-random">
+              Guess Random
+            </button>
+          </div>
+          <button
+            type="button"
+            class="action-btn action-btn--test"
+            id="btn-play-again"
+            title="Reset board with a random target for testing"
+          >
+            Play Again
+          </button>
+        </div>
+
+        <!-- Victory Banner -->
+        <div class="victory-strip sor-panel sor-panel--green hidden" id="victory-strip" aria-live="polite">
+          <div class="victory-strip__title" id="victory-strip-title">6-1 MAYOR VILLAGE · RUN COMPLETE!</div>
+          <div class="victory-strip__meta" id="victory-strip-meta">—</div>
+          <button type="button" class="action-btn action-btn--copy" id="btn-copy-results">
+            Copy Results
+          </button>
+        </div>
+      </section>
+
+      <!-- Yellow Box -->
+      <aside class="right-col dim-target" id="right-col">
+        <section class="sor-panel sor-panel--yellow guesses-panel" id="guesses-panel" aria-label="Last guesses table">
+          <button
+            type="button"
+            class="panel-close-btn"
+            id="btn-guesses-close"
+            aria-label="Close last guesses"
+            title="Close"
+          >✕</button>
+          <h2 class="section-title section-title--yellow" id="guesses-title">- LAST GUESSES (0/6) -</h2>
+
+          <div class="guesses-table-wrap">
+            <div class="guesses-table">
+              <div class="g-row g-row--head" aria-hidden="true">
+                <span title="Endurance">End</span>
+                <span title="Speed">Spd</span>
+                <span title="Melee">Mel</span>
+                <span title="Firearms">Fire</span>
+                <span title="Playable">Play</span>
+                <span title="Super Special Ability">Super</span>
+                <span title="Floor">Floor</span>
+              </div>
+
+              <!-- Show when nothing has been guessed -->
+              <div id="guesses-body" class="guesses-body">
+                <p class="guesses-empty" id="guesses-empty">
+                  No guesses yet.<br />
+                  Pick a character and hit <span class="accent-green">Guess Selected</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="table-legend">
+            <span class="legend-chip legend-chip--green">Exact</span>
+            <span class="legend-chip legend-chip--red">Miss (↑/↓)</span>
+            <span class="legend-text">Click a row to inspect stats.</span>
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- How to Play Overlay -->
+  <div class="help-overlay hidden" id="help-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="sor-panel sor-panel--blue help-dialog">
+      <button
+        type="button"
+        class="panel-close-btn help-close-btn"
+        id="btn-help-close"
+        aria-label="Close how to play"
+        title="Close"
+      >✕</button>
+      <h2 class="section-title help-title" id="help-title">- HOW TO PLAY -</h2>
+      <p class="help-intro">
+        Guess today's secret <strong>Streets of Rogue</strong> character in
+        <strong>6 tries</strong> to crown the next Mayor!
+      </p>
+
+      <ul class="help-list">
+        <li>
+          <span class="help-bullet accent-yellow">1.</span>
+          Pick a character from the roster and hit
+          <span class="accent-green">Guess Selected</span> (or
+          <span class="accent-yellow">Guess Random</span>).
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">2.</span>
+          Compare their <strong>Endurance</strong>, <strong>Speed</strong>,
+          <strong>Melee</strong>, <strong>Firearms</strong>,
+          <strong>Playable</strong>, and <strong>Super Special</strong> stats
+          against the target.
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">3.</span>
+          <span class="legend-chip legend-chip--green">✓</span> means an exact
+          match. <span class="legend-chip legend-chip--red">↑/↓</span> means the
+          target stat is higher or lower.
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">4.</span>
+          The <span class="accent-cyan">Next Mayor</span> box fills in every
+          stat you have matched so far.
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">5.</span>
+          Every guess climbs a floor from <strong>0-0 Hideout</strong> up to
+          <strong>6-1 Mayor Village</strong> based on how many stats match.
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">6.</span>
+          Click any guessed row in <strong>Last Guesses</strong> to re-inspect
+          that character's stats, traits, and bio.
+        </li>
+      </ul>
+
+      <button type="button" class="action-btn action-btn--guess help-got-it" id="btn-help-got-it">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Final overlay -->
+  <div class="ending-overlay hidden" id="ending-overlay" role="dialog" aria-modal="true" aria-labelledby="ending-headline">
+    <div class="ending-stage" id="ending-stage">
+      <div class="ending-portrait-wrap" id="ending-portrait-wrap">
+        <div class="sor-panel sor-panel--blue ending-portrait" id="ending-portrait"></div>
+        <img
+          class="ending-mayor-hat hidden"
+          id="ending-mayor-hat"
+          src="assets/mayors-Hat.png"
+          alt="Mayor's Hat"
+        />
+      </div>
+
+      <h2 class="ending-headline" id="ending-headline"></h2>
+      <p class="ending-subline" id="ending-subline"></p>
+      <p class="ending-missed hidden" id="ending-missed"></p>
+
+      <div class="ending-result-box sor-panel sor-panel--green" id="ending-result-box">
+        <div class="victory-strip__title" id="ending-result-title">6-1 MAYOR VILLAGE · RUN COMPLETE!</div>
+        <div class="victory-strip__meta" id="ending-result-meta">—</div>
+        <button type="button" class="action-btn action-btn--copy" id="btn-ending-copy">
+          Copy Results
+        </button>
+      </div>
+
+      <div class="ending-actions">
+        <button type="button" class="action-btn action-btn--ending-board" id="btn-ending-close">
+          Close
+        </button>
+        <button type="button" class="action-btn action-btn--ending-replay" id="btn-ending-play-again">
+          Play Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- loading order -->
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
