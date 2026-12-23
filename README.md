@@ -8,6 +8,6 @@ Play the game here:
 
 ## Credits
 
-Inspired by **Streets of Rogue**, created by Matt Dabrwski.
-Inspired by Wordle-style daily guessing games.
-Inspired by Blueprintle daily guessing game.
+- Inspired by **Streets of Rogue**, created by Matt Dabrwski.
+- Inspired by Wordle-style daily guessing games.
+- Inspired by Blueprintle daily guessing game.
