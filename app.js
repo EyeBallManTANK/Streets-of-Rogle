@@ -424,8 +424,8 @@
   function buildShareText() {
     const total = state.today.guesses.length;
     const label = state.isTestRun
-      ? "Streets Of Wordle (Test Run)"
-      : `Streets Of Wordle #${state.puzzleNumber} (${state.dateKey})`;
+      ? "Streets Of Rogle (Test Run)"
+      : `Streets Of Rogle #${state.puzzleNumber} (${state.dateKey})`;
     const rows = state.today.guesses.map((entry) => {
       const char = CHARACTER_BY_ID.get(entry.id);
       const { clues } = evaluateGuess(char, state.target);
@@ -435,10 +435,13 @@
     return [
       label,
       state.today.won
-    ? `Solved in ${total}/${MAX_GUESSES} · 6-1 Mayor Village`
+    ? `Found the next Mayor in ${total}/${MAX_GUESSES}`
     : `Failed (${total}/${MAX_GUESSES})`,
       "",
-      ...rows
+      ...rows,
+      "",
+      'Can you find the next mayor?',
+      'https://streetsofrogle.org/'
     ].join("\n");
   }
 
