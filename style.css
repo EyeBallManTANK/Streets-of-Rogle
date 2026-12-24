@@ -1308,6 +1308,12 @@ BackDrop
   background: var(--blue-border);
 }
 
+/* Mobile-only boxes (hidden on desktop/tablet) */
+.mobile-char-stats,
+.mobile-mayor-box {
+  display: none;
+}
+
 /* 
   How to Play Overlay
 */
@@ -1316,16 +1322,17 @@ BackDrop
   inset: 0;
   z-index: 60;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 16px;
-  background: rgba(5, 3, 8, 0.78);
+  background: rgba(5, 3, 8, 0.8);
   overflow-y: auto;
 }
 
 .help-dialog {
   position: relative;
-  width: min(500px, 100%);
+  width: min(560px, 100%);
+  margin: auto;
   padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
@@ -1342,15 +1349,8 @@ BackDrop
   text-align: center;
   font-size: 0.78rem;
   color: var(--yellow-border);
-  padding-right: 26px;
-  padding-left: 26px;
-}
-
-.help-intro {
-  margin: 0;
-  text-align: center;
-  font-size: 1.12rem;
-  color: var(--text-main);
+  padding-right: 30px;
+  padding-left: 30px;
 }
 
 .help-list {
@@ -1359,27 +1359,79 @@ BackDrop
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   font-size: 1.04rem;
   color: var(--text-soft);
 }
 
-.help-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+.help-list > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: start;
   line-height: 1.28;
 }
 
 .help-bullet {
   font-family: var(--font-pixel);
   font-size: 0.56rem;
+  line-height: 1.6;
+  padding-top: 2px;
+}
+
+.help-item-body {
+  min-width: 0;
+}
+
+.help-sublist {
+  margin: 5px 0 0;
+  padding: 6px 10px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: rgba(8, 16, 30, 0.65);
+  border-left: 2px solid var(--blue-border);
+  font-size: 0.98rem;
+}
+
+.help-stat-defs strong {
+  color: #fff;
+}
+
+.help-clue-defs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-sublist .match-box {
+  min-width: 22px;
+  height: 20px;
+  font-size: 0.52rem;
   flex-shrink: 0;
+}
+
+.help-inline-boxes {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.help-inline-boxes .match-box {
+  min-width: 18px;
+  height: 17px;
+  padding: 0 2px;
+  font-size: 0.44rem;
+  border-width: 1.5px;
 }
 
 .help-got-it {
   align-self: center;
   min-width: 140px;
+  margin-top: 2px;
 }
 
 /* 
@@ -1494,40 +1546,28 @@ BackDrop
     display: contents;
   }
 
-  /* Combined horizontal Next Mayor + Portrait box */
+  /* Combined horizontal Portrait + Current Character Stats box (no traits/bio/floor) */
   .portrait-row {
     display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 12px;
-    row-gap: 4px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
     align-items: center;
-    padding: 10px 10px;
+    padding: 8px 10px;
     width: 100%;
-    background: var(--cyan-bg);
-    border: 2px solid var(--cyan-border);
+    background: var(--pink-bg);
+    border: 2px solid var(--pink-border);
     border-radius: 3px;
-    box-shadow: 0 0 0 1px #000, 0 0 14px rgba(102, 240, 255, 0.22);
+    box-shadow: 0 0 0 1px #000, 0 0 14px rgba(255, 59, 154, 0.28);
   }
 
   .mayor-box {
-    display: contents;
-  }
-
-  .mayor-box .section-title--cyan {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0;
-    font-size: 0.45rem;
-    text-align: center;
-    white-space: nowrap;
+    display: none;
   }
 
   .portrait-wrap {
     grid-column: 1;
-    grid-row: 2;
     gap: 4px;
-    width: 110px;
+    width: 120px;
   }
 
   .portrait-box {
@@ -1539,33 +1579,142 @@ BackDrop
   .portrait-name {
     font-size: 0.45rem;
     line-height: 1.2;
-    max-width: 110px;
+    max-width: 1120x;
     word-break: break-word;
   }
 
-  .mayor-list {
+  .mobile-char-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     grid-column: 2;
-    grid-row: 1 / -1;
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-rows: repeat(3, auto);
-    grid-auto-flow: column;
-    column-gap: 14px;
-    row-gap: 6px;
-    padding-left: 2px;
-    align-self: center;
-    justify-self: start;
+    min-width: 0;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 3px;
+    transition: backgreound-color 0.12s ease, transform 0.08s ease;
   }
 
-  .mayor-row {
+  .mobile-char-stats:hover,
+  .mobile-char-stats:focus-visible{
+    background: rgba(255,59,154,0.16);
+    outline: 1px dashed var(--pink-border);
+  }
+
+  .mobile-char-stats:active{
+    transform: scale(0.98);
+  }
+
+  .mobile-char-stats-title::after{
+    content: " ⤢";
+    opacity: 0.85;
+  }
+
+  .mobile-char-stats__title {
+    margin: 0;
+    font-size: 0.44rem;
+    color: var(--pink-border);
+    text-align: center;
+  }
+
+  .mobile-stats-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 8px;
+    row-gap: 5px;
+  }
+
+  .mobile-stat-row {
+    display: flex;
+    align-items: center;
     justify-content: flex-start;
-    font-size: 0.94rem;
     gap: 4px;
+    font-size: 0.92rem;
     white-space: nowrap;
   }
 
-  .mayor-row dd {
+  .mobile-stat-row dt {
+    color: var(--text-main);
+  }
+
+  .mobile-stat-row dd {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.92rem;
+    color: #fff;
+  }
+
+  .mobile-stat-row dd.stat-val--locked {
+    color: var(--yellow-border);
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+  }
+
+  .match-box--mini {
+    min-width: 16px;
+    height: 15px;
+    padding: 0 2px;
+    border-width: 1.5px;
+    font-size: 0.4rem;
+  }
+
+  /* Horizontal Next Mayor box between buttons and Run Info */
+  .mobile-mayor-box {
+    display: block;
+    order: -1;
+    width: 100%;
+    padding: 9px 12px;
+  }
+
+  .mobile-mayor-box .section-title--cyan {
+    margin: 0 0 6px;
     font-size: 0.48rem;
+  }
+
+  .mobile-mayor-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 14px;
+    row-gap: 5px;
+    justify-items: start;
+  }
+
+  .mobile-mayor-grid .mayor-row {
+    justify-content: flex-start;
+    font-size: 0.98rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .mobile-mayor-grid .mayor-row dd {
+    font-size: 0.52rem;
+  }
+
+  .help-overlay {
+    padding: 10px;
+  }
+
+  .help-dialog {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .help-list {
+    font-size: 0.96rem;
+    gap: 7px;
+  }
+
+  .help-sublist {
+    font-size: 0.9rem;
+    padding: 5px 8px;
   }
 
   /* Compact character grid: all 48 fit with zero scrolling */
@@ -1610,11 +1759,11 @@ BackDrop
     white-space: nowrap;
   }
 
-  /* Run Info right under Play Again */
+  /* Run Info right under Next Mayor box */
   .meta-panel {
     order: 2;
     width: 100%;
-    margin-top: 4px;
+    margin-top: 0;
   }
 
   /* Pink Box (Stats) as fullscreen overlay when opened */

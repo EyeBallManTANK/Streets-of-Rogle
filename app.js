@@ -113,7 +113,7 @@
     rosterGrid: document.getElementById("roster-grid"),
     btnGuessSelected: document.getElementById("btn-guess-selected"),
     btnGuessRandom: document.getElementById("btn-guess-random"),
-    btnPlayAgain: document.getElementById("btn-play-again"),
+    // btnPlayAgain: document.getElementById("btn-play-again"), // Disabled for main game (testing only)
     btnCopyResults: document.getElementById("btn-copy-results"),
     victoryStrip: document.getElementById("victory-strip"),
     victoryStripMeta: document.getElementById("victory-strip-meta"),
@@ -123,6 +123,18 @@
     mayorFirearms: document.getElementById("mayor-firearms"),
     mayorPlayable: document.getElementById("mayor-playable"),
     mayorSuper: document.getElementById("mayor-super"),
+    mmayorEndurance: document.getElementById("mmayor-endurance"),
+    mmayorSpeed: document.getElementById("mmayor-speed"),
+    mmayorMelee: document.getElementById("mmayor-melee"),
+    mmayorFirearms: document.getElementById("mmayor-firearms"),
+    mmayorPlayable: document.getElementById("mmayor-playable"),
+    mmayorSuper: document.getElementById("mmayor-super"),
+    mstEndurance: document.getElementById("mst-endurance"),
+    mstSpeed: document.getElementById("mst-speed"),
+    mstMelee: document.getElementById("mst-melee"),
+    mstFirearms: document.getElementById("mst-firearms"),
+    mstPlayable: document.getElementById("mst-playable"),
+    mstSuper: document.getElementById("mst-super"),
 
     // Yellow and orange Box
     guessesBody: document.getElementById("guesses-body"),
@@ -150,10 +162,11 @@
     endingResultMeta: document.getElementById("ending-result-meta"),
     btnEndingCopy: document.getElementById("btn-ending-copy"),
     btnEndingClose: document.getElementById("btn-ending-close"),
-    btnEndingPlayAgain: document.getElementById("btn-ending-play-again"),
+    // btnEndingPlayAgain: document.getElementById("btn-ending-play-again"), // Disabled for main game (testing only)
     infoPanel: document.getElementById("info-panel"),
     infoPortrait: document.getElementById("info-portrait"),
     btnInfoClose: document.getElementById("btn-info-close"),
+    mobileCharStats: document.getElementById("mobile-char-stats"),
 
     // Header icons & overlays
     btnHelp: document.getElementById("btn-help"),
@@ -510,10 +523,17 @@
     ["melee", dom.mayorMelee],
     ["firearms", dom.mayorFirearms],
     ["playable", dom.mayorPlayable],
-    ["superSpecial", dom.mayorSuper]
+    ["superSpecial", dom.mayorSuper],
+    ["endurance", dom.mmayorEndurance],
+    ["speed", dom.mmayorSpeed],
+    ["melee", dom.mmayorMelee],
+    ["firearms", dom.mmayorFirearms],
+    ["playable", dom.mmayorPlayable],
+    ["superSpecial", dom.mmayorSuper]
   ];
 
   pairs.forEach(([key, el]) => {
+    if (!el) return;
     el.textContent = found[key] || "?";
     el.classList.toggle("is-found", Boolean(found[key]));
   });
@@ -530,6 +550,36 @@
       ["playable", dom.stPlayable],
       ["superSpecial", dom.stSuper]
     ];
+  }
+
+  //sets the mobile top current-character stats box DOM pairs
+  function getMobileStatDomPairs() {
+    return [
+      ["endurance", dom.mstEndurance],
+      ["speed", dom.mstSpeed],
+      ["melee", dom.mstMelee],
+      ["firearms", dom.mstFirearms],
+      ["playable", dom.mstPlayable],
+      ["superSpecial", dom.mstSuper]
+    ];
+  }
+
+  //renders compact stat value in the mobile top stats box
+  function renderMobileStatValue(el, clue, isUnlocked) {
+    if (!el) return;
+    el.innerHTML = "";
+    if (!isUnlocked) {
+      el.classList.add("stat-val--locked");
+      el.textContent = "?";
+      return;
+    }
+    el.classList.remove("stat-val--locked");
+    const textSpan = document.createElement("span");
+    textSpan.textContent = clue.fullText;
+    const box = document.createElement("span");
+    box.className = `match-box match-box--mini ${clue.match ? "match-box--green" : "match-box--red"}`;
+    box.textContent = clue.match ? "✓" : clue.arrow || "✕";
+    el.append(textSpan, box);
   }
 
   //renders stat value in pruple box based on if it is unlocked or not
@@ -570,6 +620,7 @@
   // loops over all six clues to lock them all to "?"
   function resetLeftPanelToLocked() {
     getStatDomPairs().forEach(([, el]) => renderStatValue(el, null, false));
+    getMobileStatDomPairs().forEach(([, el]) => renderMobileStatValue(el, null, false));
 
     dom.leftTraits.classList.remove("reveal-pop");
     dom.leftTraits.innerHTML = '<p class="locked-text">?</p>';
@@ -702,6 +753,7 @@
 
     const { byKey } = evaluateGuess(character, state.target);
     getStatDomPairs().forEach(([key, el]) => renderStatValue(el, byKey[key], true));
+    getMobileStatDomPairs().forEach(([key, el]) => renderMobileStatValue(el, byKey[key], true));
     revealTraitsBlock(character);
     revealBioBlock(character);
     setFloorOdometerStatic(entry);
@@ -863,7 +915,7 @@
       dom.endingSubline,
       dom.endingMissed,
       dom.endingResultBox,
-      dom.btnEndingPlayAgain.parentElement
+      dom.btnEndingClose.parentElement // was dom.btnEndingPlayAgain.parentElement (testing only)
     ];
 
     // Reset animation classes
@@ -920,7 +972,7 @@
     t += 320;
     queueEndingTimer(() => dom.endingResultBox.classList.add("is-shown"), t);
     t += 240;
-    queueEndingTimer(() => dom.btnEndingPlayAgain.parentElement.classList.add("is-shown"), t);
+    queueEndingTimer(() => dom.btnEndingClose.parentElement.classList.add("is-shown"), t); // was dom.btnEndingPlayAgain.parentElement (testing only)
   }
 
   // just grays everything out to make the animation pop and checks if they won or lost
@@ -945,9 +997,11 @@
     let t = 180;
 
     // 1. Reveal each stat row one-by-one
+    const mobileStatMap = Object.fromEntries(getMobileStatDomPairs());
     statPairs.forEach(([key, el]) => {
       queueRevealTimer(() => {
         renderStatValue(el, byKey[key], true, { animate: true });
+        renderMobileStatValue(mobileStatMap[key], byKey[key], true);
       }, t);
       t += STAT_REVEAL_MS;
     });
@@ -1248,7 +1302,7 @@
     submitGuessForCharacter(pick);
   }
 
-  // Allows play again, which chooses a random character, for testing purposes only
+  /* Allows play again, which chooses a random character, for testing purposes only
   function handlePlayAgain() {
     clearRevealTimers();
     hideEndingOverlay();
@@ -1274,6 +1328,7 @@
     selectCharacter(SORTED_ROSTER[0].id);
     showToast("NEW TEST TARGET ROLLED!");
   }
+  */
 
   // async function that handles clipboard coping using new clipboard API if possible otherwise using textarea
   async function handleCopyResults() {
@@ -1350,11 +1405,11 @@
   function buttonWorky() {
     dom.btnGuessSelected.addEventListener("click", handleGuessSelected);
     dom.btnGuessRandom.addEventListener("click", handleGuessRandom);
-    dom.btnPlayAgain.addEventListener("click", handlePlayAgain);
+    // dom.btnPlayAgain.addEventListener("click", handlePlayAgain); // Disabled for main game (testing only)
     dom.btnCopyResults.addEventListener("click", handleCopyResults);
     dom.btnEndingCopy.addEventListener("click", handleCopyResults);
     dom.btnEndingClose.addEventListener("click", hideEndingOverlay);
-    dom.btnEndingPlayAgain.addEventListener("click", handlePlayAgain);
+    // dom.btnEndingPlayAgain.addEventListener("click", handlePlayAgain); // Disabled for main game (testing only)
 
     if (dom.btnHelp) {
       dom.btnHelp.addEventListener("click", openHelpOverlay);
@@ -1385,6 +1440,20 @@
     if (dom.rightCol) {
       dom.rightCol.addEventListener("click", (event) => {
         if (event.target === dom.rightCol) closeGuessesOverlay();
+      });
+    }
+    if(dom.mobileCharStats){
+      const handleExpandStats = () => {
+        if(state.isAnimating || !state.selectedId) return;
+        openInfoOverlay();
+      };
+      dom.mobileCharStats.addEventListener("click", handleExpandStats);
+      dom.mobileCharStats.addEventListener("keydown", (event) => {
+        if(event.key == "Enter" || event.key === " "){
+          event.preventDefault();
+          event.stopPropagation();
+          handleExpandStats();
+        }
       });
     }
 

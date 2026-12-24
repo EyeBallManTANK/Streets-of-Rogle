@@ -171,7 +171,7 @@
           <div class="portrait-name" id="preview-name">Select One</div>
         </div>
 
-        <!-- Blue Box next to Portrait Box-->
+        <!-- Blue Box next to Portrait Box (desktop/tablet) -->
         <div class="sor-panel sor-panel--cyan mayor-box" aria-label="Known clues for next mayor">
               <h2 class="section-title section-title--cyan">-NEXT MAYOR-</h2>
               <dl class="mayor-list">
@@ -183,6 +183,19 @@
                 <div class="mayor-row"><dt>Super:</dt><dd id="mayor-super">?</dd></div>
               </dl>
             </div>
+
+        <!-- Mobile-only Current Character Stats (replaces Next Mayor in top horizontal box) -->
+        <div class="mobile-char-stats" id="mobile-char-stats" role="button" tabindex="0" aria-label="Selected character stats">
+          <h2 class="section-title mobile-char-stats__title">- STATS -</h2>
+          <dl class="mobile-stats-grid">
+            <div class="mobile-stat-row"><dt>End:</dt><dd id="mst-endurance" class="stat-val--locked">?</dd></div>
+            <div class="mobile-stat-row"><dt>Spd:</dt><dd id="mst-speed" class="stat-val--locked">?</dd></div>
+            <div class="mobile-stat-row"><dt>Mel:</dt><dd id="mst-melee" class="stat-val--locked">?</dd></div>
+            <div class="mobile-stat-row"><dt>Fire:</dt><dd id="mst-firearms" class="stat-val--locked">?</dd></div>
+            <div class="mobile-stat-row"><dt>Play:</dt><dd id="mst-playable" class="stat-val--locked">?</dd></div>
+            <div class="mobile-stat-row"><dt>Super:</dt><dd id="mst-super" class="stat-val--locked">?</dd></div>
+          </dl>
+        </div>
           </div>
 
         <!-- Character Grid -->
@@ -200,6 +213,7 @@
               Guess Random
             </button>
           </div>
+          <!-- Play Again button (disabled for main game; used for testing only)
           <button
             type="button"
             class="action-btn action-btn--test"
@@ -208,6 +222,7 @@
           >
             Play Again
           </button>
+          -->
         </div>
 
         <!-- Victory Banner -->
@@ -218,6 +233,19 @@
             Copy Results
           </button>
         </div>
+      </section>
+
+      <!-- Mobile-only Horizontal Next Mayor Box (between buttons and Run Info) -->
+      <section class="sor-panel sor-panel--cyan mobile-mayor-box dim-target" aria-label="Known clues for next mayor">
+        <h2 class="section-title section-title--cyan">- NEXT MAYOR -</h2>
+        <dl class="mobile-mayor-grid">
+          <div class="mayor-row"><dt>Endurance:</dt><dd id="mmayor-endurance">?</dd></div>
+          <div class="mayor-row"><dt>Speed:</dt><dd id="mmayor-speed">?</dd></div>
+          <div class="mayor-row"><dt>Melee:</dt><dd id="mmayor-melee">?</dd></div>
+          <div class="mayor-row"><dt>Firearms:</dt><dd id="mmayor-firearms">?</dd></div>
+          <div class="mayor-row"><dt>Playable:</dt><dd id="mmayor-playable">?</dd></div>
+          <div class="mayor-row"><dt>Super:</dt><dd id="mmayor-super">?</dd></div>
+        </dl>
       </section>
 
       <!-- Yellow Box -->
@@ -275,47 +303,98 @@
         title="Close"
       >✕</button>
       <h2 class="section-title help-title" id="help-title">- HOW TO PLAY -</h2>
-      <p class="help-intro">
-        Guess today's secret <strong>Streets of Rogue</strong> character in
-        <strong>6 tries</strong> to crown the next Mayor!
-      </p>
 
-      <ul class="help-list">
+      <ol class="help-list">
         <li>
           <span class="help-bullet accent-yellow">1.</span>
-          Pick a character from the roster and hit
-          <span class="accent-green">Guess Selected</span> (or
-          <span class="accent-yellow">Guess Random</span>).
+          <div class="help-item-body">
+            Pick a character from the roster and click
+            <span class="accent-green">Guess Selected</span>, or hit
+            <span class="accent-yellow">Guess Random</span> and the game will
+            choose for you.
+          </div>
         </li>
         <li>
           <span class="help-bullet accent-yellow">2.</span>
-          Compare their <strong>Endurance</strong>, <strong>Speed</strong>,
-          <strong>Melee</strong>, <strong>Firearms</strong>,
-          <strong>Playable</strong>, and <strong>Super Special</strong> stats
-          against the target.
+          <div class="help-item-body">
+            Enjoy the reveal animation and check the character's stats:
+            <ul class="help-sublist help-stat-defs">
+              <li><strong>Endurance:</strong> Character health</li>
+              <li><strong>Speed:</strong> Character speed</li>
+              <li><strong>Melee:</strong> Character strength</li>
+              <li><strong>Firearms:</strong> Character gunmanship</li>
+              <li><strong>Playable:</strong> Playable character or NPC</li>
+              <li><strong>Super Special Ability:</strong> Requires the Super Special Ability modifier</li>
+            </ul>
+          </div>
         </li>
         <li>
           <span class="help-bullet accent-yellow">3.</span>
-          <span class="legend-chip legend-chip--green">✓</span> means an exact
-          match. <span class="legend-chip legend-chip--red">↑/↓</span> means the
-          target stat is higher or lower.
+          <div class="help-item-body">
+            Use the clue boxes to narrow down the target:
+            <ul class="help-sublist help-clue-defs">
+              <li>
+                <span class="match-box match-box--green" aria-hidden="true">✓</span>
+                <span>Exact match</span>
+              </li>
+              <li>
+                <span class="match-box match-box--red" aria-hidden="true">↑</span>
+                <span>Stat is too low (target is higher)</span>
+              </li>
+              <li>
+                <span class="match-box match-box--red" aria-hidden="true">↓</span>
+                <span>Stat is too high (target is lower)</span>
+              </li>
+            </ul>
+          </div>
         </li>
         <li>
           <span class="help-bullet accent-yellow">4.</span>
-          The <span class="accent-cyan">Next Mayor</span> box fills in every
-          stat you have matched so far.
+          <div class="help-item-body">
+            Watch your character climb higher and higher up the floors, the
+            better they fit the mayoral position, the farther they make it.
+          </div>
         </li>
         <li>
           <span class="help-bullet accent-yellow">5.</span>
-          Every guess climbs a floor from <strong>0-0 Hideout</strong> up to
-          <strong>6-1 Mayor Village</strong> based on how many stats match.
+          <div class="help-item-body">
+            The <span class="accent-cyan">Next Mayor</span> box fills in with
+            every stat you get right.
+          </div>
         </li>
         <li>
           <span class="help-bullet accent-yellow">6.</span>
-          Click any guessed row in <strong>Last Guesses</strong> to re-inspect
-          that character's stats, traits, and bio.
+          <div class="help-item-body">
+            The <span class="accent-yellow">Last Guesses</span> box (top-right
+            icon on mobile &amp; smaller screens) lists previous guesses with
+            their colored clue boxes
+            <span class="help-inline-boxes" aria-hidden="true">
+              <span class="match-box match-box--green">✓</span>
+              <span class="match-box match-box--red">↑</span>
+              <span class="match-box match-box--red">↓</span>
+            </span>.
+            Click a guess row, or click the character directly, to see their exact
+            stats. On a smaller device click on any characters stats box to expand it.
+          </div>
         </li>
-      </ul>
+        <li>
+          <span class="help-bullet accent-yellow">7.</span>
+          <div class="help-item-body">
+            Every character locks back up for the next mayoral run, except any
+            character you have guessed keeps their <strong>Traits</strong>,
+            <strong>Bio</strong>, and <strong>Farthest Reached</strong> floor.
+          </div>
+        </li>
+        <li>
+          <span class="help-bullet accent-yellow">8.</span>
+          <div class="help-item-body">
+            <strong class="accent-green">Have fun!</strong>
+            oh and...
+            <strong class="accent-red">SPOILER WARNING!</strong>
+            ...duh
+          </div>
+        </li>
+      </ol>
 
       <button type="button" class="action-btn action-btn--guess help-got-it" id="btn-help-got-it">
         Got It
@@ -352,9 +431,11 @@
         <button type="button" class="action-btn action-btn--ending-board" id="btn-ending-close">
           Close
         </button>
+        <!-- Play Again button (disabled for main game; used for testing only)
         <button type="button" class="action-btn action-btn--ending-replay" id="btn-ending-play-again">
           Play Again
         </button>
+        -->
       </div>
     </div>
   </div>
